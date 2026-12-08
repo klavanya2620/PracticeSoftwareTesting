@@ -1,0 +1,43 @@
+# ---------- WHEN to run ----------
+trigger:
+  - main
+
+# ---------- WHERE to run ----------
+pool:
+  vmImage: ubuntu-latest
+
+# ---------- SETTINGS for all steps ----------
+variables:
+  CI: 'true'
+  ENV: 'qa'
+
+# ---------- WHAT to do, in order ----------
+steps:
+  - task: NodeTool@0
+    displayName: 'Install Node.js'
+    inputs:
+      versionSpec: '20.x'
+
+  - script: npm ci
+    displayName: 'Install npm packages'
+
+  - script: npx playwright install --with-deps chromium
+    displayName: 'Install Chromium browser'
+
+  - script: npm run smokeTest
+    displayName: 'Run smoke tests'
+
+  - task: PublishTestResults@2
+    displayName: 'Publish results to Tests tab'
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: 'JUnit'
+      testResultsFiles: 'reports/junit/results.xml'
+      testRunTitle: 'Smoke tests'
+
+  - task: PublishPipelineArtifact@1
+    displayName: 'Save HTML reports'
+    condition: succeededOrFailed()
+    inputs:
+      targetPath: 'reports'
+      artifact: 'test-reports'
