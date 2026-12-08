@@ -25,6 +25,7 @@ export default defineConfig({
   ['list'],
   ['html', { outputFolder: 'reports/playwright', open: 'never' }],
   cucumberReporter('html', { outputFile: 'reports/cucumber/index.html' }),
+  ['junit', { outputFile: 'reports/junit/results.xml' }],
   ],
   use: {
     trace: 'on-first-retry',
