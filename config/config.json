@@ -1,0 +1,8 @@
+{
+  "qa": {
+    "baseURL": "https://practicesoftwaretesting.com/"
+  },
+  "uat": {
+    "baseURL": "https://practicesoftwaretesting.com/"
+  }
+}

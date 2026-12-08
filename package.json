@@ -1,0 +1,20 @@
+{
+  "name": "practicesoftwaretesting",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "smokeTest" : "npx bddgen && npx playwright test --grep @smoke --headed",
+    "apiTest": "npx bddgen && npx playwright test --project=api",
+    "regressionTest": "npx bddgen && npx playwright test --grep @regression --grep-invert @wip"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "playwright-bdd": "^9.2.1"
+  }
+}
