@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "smokeTest" : "npx bddgen && npx playwright test --grep @smoke --headed",
+    "smokeTest" : "npx bddgen && npx playwright test --grep @smoke",
     "apiTest": "npx bddgen && npx playwright test --project=api",
     "regressionTest": "npx bddgen && npx playwright test --grep @regression --grep-invert @wip"
   },
